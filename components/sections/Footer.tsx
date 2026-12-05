@@ -321,7 +321,7 @@ export default function FinalCtaAndFooter() {
           {/* Bottom Bar */}
           <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-[#86868B] sm:flex-row">
             <p>
-              © {new Date().getFullYear()} Cimotec Hydro Machines Private
+              ©2026 Cimotec Hydro Machines Private
               Limited. All rights reserved.
             </p>
             <p className="font-mono">Bangalore - 572111</p>
