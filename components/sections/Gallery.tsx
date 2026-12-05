@@ -18,12 +18,12 @@ interface GalleryItem {
 
 // Delete or comment out any image entry below to remove it from the gallery
 const galleryItems: GalleryItem[] = [
-//   {
-//     id: 1,
-//     src: "/gallery/1.jpeg",
-//     alt: "Cimotec Hydro Machines gallery 01",
-//   },
-{
+  // {
+  //   id: 1,
+  //   src: "/gallery/1.jpeg",
+  //   alt: "Cimotec Hydro Machines gallery 01",
+  // },
+  {
     id: 5,
     src: "/gallery/5.jpeg",
     alt: "Cimotec Hydro Machines gallery 05",
@@ -43,7 +43,6 @@ const galleryItems: GalleryItem[] = [
     src: "/gallery/4.jpeg",
     alt: "Cimotec Hydro Machines gallery 04",
   },
-  
   {
     id: 6,
     src: "/gallery/6.jpeg",
@@ -175,7 +174,7 @@ export default function GallerySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-10 h-[68vh] w-full overflow-hidden rounded-[26px] border border-slate-200/80 bg-[#1D1D1F] shadow-[0_24px_60px_rgba(0,0,0,0.08)] sm:h-[78vh] lg:h-[82vh] lg:rounded-[30px]"
+          className="group/stage relative mt-10 h-[68vh] w-full overflow-hidden rounded-[26px] border border-slate-200/85 bg-[#F5F5F7] shadow-[0_24px_60px_rgba(45,66,130,0.08)] sm:h-[78vh] lg:h-[82vh] lg:rounded-[30px]"
         >
           {/* Image with Scroll Parallax & Speed Scale */}
           <motion.div
@@ -200,15 +199,41 @@ export default function GallerySection() {
           {/* Subtle Architectural Vignette Overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B2240]/35 via-transparent to-slate-950/20"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#172347]/30 via-transparent to-[#172347]/20"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#172347]/45 via-transparent to-transparent"
           />
 
-          {/* Manual Smaller Dots Aligned to Bottom-Right Only */}
-          <div className="absolute right-5 bottom-5 z-10 flex items-center gap-1.5 sm:right-7 sm:bottom-6">
+          {/* Left Toggle Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handlePrev();
+            }}
+            aria-label="Previous gallery image"
+            className="absolute top-1/2 left-4 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/85 text-base font-semibold text-[#1D1D1F] shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#2D4282] hover:bg-[#2D4282] hover:text-white active:scale-95 sm:left-6 sm:h-12 sm:w-12"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+
+          {/* Right Toggle Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleNext();
+            }}
+            aria-label="Next gallery image"
+            className="absolute top-1/2 right-4 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200/80 bg-white/85 text-base font-semibold text-[#1D1D1F] shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#2D4282] hover:bg-[#2D4282] hover:text-white active:scale-95 sm:right-6 sm:h-12 sm:w-12"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+
+          {/* Frosted Pill Container for Bottom-Right Manual Dots */}
+          <div className="absolute right-5 bottom-5 z-10 flex items-center gap-1.5 rounded-full border border-white/25 bg-white/80 px-3 py-2 shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md sm:right-7 sm:bottom-6">
             {galleryItems.map((item, idx) => {
               const isActive = idx === safeIndex;
               return (
@@ -219,8 +244,8 @@ export default function GallerySection() {
                   aria-label={`Show image ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     isActive
-                      ? "w-4 bg-[#2D4282] shadow-[0_0_8px_rgba(0,102,204,0.85)]"
-                      : "w-1.5 bg-white/55 hover:bg-white/90"
+                      ? "w-5 bg-[#2D4282]"
+                      : "w-1.5 bg-[#1D1D1F]/25 hover:bg-[#2D4282]/60"
                   }`}
                 />
               );
@@ -274,7 +299,7 @@ export default function GallerySection() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="max-h-[75vh] w-auto max-w-full rounded-xl border border-slate-200/80 bg-white p-1.5 object-contain shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                  className="max-h-[75vh] w-auto max-w-full rounded-xl border border-slate-200/85 bg-white p-1.5 object-contain shadow-[0_24px_60px_rgba(45,66,130,0.08)]"
                 />
               </AnimatePresence>
             </div>
@@ -295,7 +320,7 @@ export default function GallerySection() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center gap-2 rounded-md bg-[#2D4282] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#004C99]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#2D4282] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#23356B]"
               >
                 <span>Next</span>
                 <span aria-hidden="true">→</span>

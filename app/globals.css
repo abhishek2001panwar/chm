@@ -1,34 +1,70 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* =========================================================
+     TRY ONE BY ONE — Uncomment ONLY ONE option below at a time
+     ========================================================= */
+
+  /* OPTION 1: Helvetica Now Display (Local) */
   --font-sans: var(--font-helvetica), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-heading: var(--font-helvetica), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-helvetica), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* OPTION 2: Poppins (Google Font) */
+  /* --font-sans: var(--font-poppins), sans-serif;
+  --font-heading: var(--font-poppins), sans-serif;
+  --font-mono: var(--font-poppins), sans-serif; */
+
+  /* OPTION 3: Montserrat (Google Font) */
+  /* --font-sans: var(--font-montserrat), sans-serif;
+  --font-heading: var(--font-montserrat), sans-serif;
+  --font-mono: var(--font-montserrat), sans-serif; */
 
   --color-surface: #FFFFFF;
   --color-canvas: #F8F9FA;
   --color-ink: #0F172A;
   --color-muted: #475569;
   --color-border: #E2E8F0;
-  --color-accent: #1D4ED8;
+  --color-accent: #2D4282;
   --color-industrial: #D97706;
 }
 
 @layer base {
   html,
-  body {
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  span,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  td,
+  th {
     font-family: var(--font-sans);
+  }
+
+  body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
-  }
-
-  p, li, span, a, button, input, textarea, label, td, th {
-    font-family: inherit;
   }
 }
 
@@ -37,3 +73,27 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Minimal Custom Scrollbar — Track Removed */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4282;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}

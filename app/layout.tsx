@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Poppins, Montserrat } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
@@ -17,11 +18,25 @@ const helvetica = localFont({
     },
     {
       path: "../public/fonts/HelveticaNowDisplay-Bold.xxk3ETk4bz.ttf",
-      weight: "700",
+      weight: "600",
       style: "normal",
     },
   ],
   variable: "--font-helvetica",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -37,9 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${helvetica.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-[#F8F9FA] font-sans text-[#0F172A] antialiased selection:bg-[#0F172A] selection:text-white">
-      <SmoothScrollProvider>{children}</SmoothScrollProvider>
+    <html
+      lang="en"
+      className={`${helvetica.variable} ${poppins.variable} ${montserrat.variable} scroll-smooth`}
+    >
+      <body className="min-h-screen bg-[#F8F9FA] font-sans text-[#0F172A] antialiased selection:bg-[#2D4282] selection:text-white">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );
