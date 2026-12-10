@@ -23,6 +23,8 @@ export default function page() {
 return(
   <>
   <Navbar/>
+  {/* <Heronew /> */}
+  <main className="relative z-10 bg-white">
   <Hero />
   {/* <OverviewSection /> */}
   <CompanyIntroduction />
@@ -36,8 +38,14 @@ return(
   <GallerySection/>
   <QualityCertifications/>
   <SustainabilityAndVision/>
-  <ContactSection/>
-  <FinalCtaAndFooter/>
+  </main>
+ <div className="relative">
+  <div className="sticky top-0 z-10 bg-white">
+    <ContactSection />
+  </div>
+
+  <FinalCtaAndFooter />
+</div>
   </>
 )
 }
